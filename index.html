@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Revision Trail — Aiden 2026</title>
+<style>
+:root{--sky:#bfe6ff;--border:#c9c9c9;--panel:#f8f8f8;--burgundy:#700016;--blue:#153d96;--red:#b42a38;--ink:#191919}
+*{box-sizing:border-box}
+body{margin:0;padding:12px 8px 30px;background:var(--sky);font:14px/1.5 Arial,Helvetica,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer;color:#111;background:linear-gradient(#fff,#e5e5e5);border:1px solid #999;border-radius:2px;padding:6px 13px;box-shadow:inset 0 1px #fff}
+button:hover:not(:disabled){background:linear-gradient(#fff,#d7e4f1);border-color:#637b99}
+button:active:not(:disabled){box-shadow:inset 0 1px 3px #888}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #305db4;outline-offset:3px}
+.container{width:1002px;max-width:100%;margin:auto;padding:4px;background:white;border:3px solid var(--border)}
+.banner{background:var(--burgundy);color:white;text-align:center;border:3px double #c9c9c9;position:relative;overflow:hidden;padding:14px 70px 12px}
+.banner h1{font:italic bold clamp(25px,4vw,43px)/1.1 Georgia,serif;margin:0}
+.banner p{font-size:11px;letter-spacing:2px;margin:7px 0 0;color:#f0dbe0}
+.flag{position:absolute;top:13px;width:48px;height:33px;background:repeating-linear-gradient(to bottom,#c13b45 0,#c13b45 2.54px,#fff 2.54px,#fff 5.08px);border:1px solid #d5c4c8;transform:rotate(-7deg)}
+.flag:before{content:"★ ★\A ★ ★\A ★ ★";white-space:pre;position:absolute;top:0;left:0;width:23px;height:18px;background:#143775;color:white;font:6px/5px Arial;padding:2px}
+.flag.left{left:15px}.flag.right{right:15px;transform:rotate(7deg)}
+.quote_bar{text-align:center;background:#fafafa;border:3px double #d5d5d5;padding:6px 10px;margin:6px 2px;font-size:12px}
+.menu{display:flex;gap:0;flex-wrap:wrap;border-left:1px solid #ddd;margin:0 3px 6px}
+.menu button{background:#efefef;border:1px solid #ddd;border-left:0;border-radius:0;box-shadow:none;font-size:12px;padding:8px 15px}
+.menu button.active{background:#ddeaff;color:#072e7a;font-weight:bold;border-bottom:3px solid var(--burgundy);padding-bottom:6px}
+.game_window{background:var(--sky);border:3px solid var(--border);margin:5px;min-height:580px}
+.game_header{text-align:center;background:var(--burgundy);border-bottom:2px solid var(--border);padding:8px 12px;color:white}
+.game_header h2{font:italic bold 26px/1.2 Georgia,serif;margin:0}
+.game_header p{margin:3px 0 0;font-size:11px;color:#f0dbe0}
+.page{padding:12px}
+.inset{background:var(--panel);border:3px double var(--border);padding:16px}
+.section_title{background:#e8fbff;border:3px double var(--border);padding:5px 10px;text-align:center;font-size:15px;margin:0 0 15px}
+h2,h3,h4,p{margin-top:0}h3{font-size:18px}p{margin-bottom:15px}
+.center{text-align:center}
+.small{font-size:11px;line-height:1.5;color:#505050}
+.eyebrow{font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#626262;margin-bottom:7px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+.primary{font-weight:bold;border:2px solid #8d8d8d;background:linear-gradient(#fff,#ddd)}
+.linkbutton{border:0;background:none;box-shadow:none;padding:0;color:#0000c4;text-decoration:underline;border-radius:0}
+.linkbutton:hover:not(:disabled){background:none;border:0;color:#700016}
+.intro_top{display:grid;grid-template-columns:270px 1fr;gap:18px;min-height:235px}
+.campaign_poster{background:#123c91;border:6px solid var(--burgundy);outline:3px double #bbb;outline-offset:3px;color:white;text-align:center;display:flex;flex-direction:column;justify-content:center;padding:20px 12px;min-height:235px}
+.campaign_poster .stars{letter-spacing:8px;font-size:19px;color:#f5e3be}
+.campaign_poster strong{font:bold 47px/1 Arial;letter-spacing:1px;margin:10px 0}
+.campaign_poster .year{font:bold 31px Georgia;letter-spacing:8px}
+.campaign_poster .slogan{font:bold 11px/1.5 Arial;letter-spacing:1px;margin:12px 0 0;border-top:1px solid #91a7d5;padding-top:12px}
+.intro_text h3{font: bold 22px Georgia,serif;margin-bottom:12px}
+.intro_text p{line-height:1.65}
+.intro_bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.quote{font:italic 22px/1.5 Georgia,serif;margin:12px 0;padding:10px 16px;border-left:3px solid var(--burgundy);background:#f1f1f1}
+.setup{background:#ffd3d3;border:3px double var(--border);padding:10px;text-align:center;margin-top:14px}
+.setup label{font-size:12px;margin-right:7px}
+.setup select{font-size:12px;padding:4px;background:white;border:1px solid #999;max-width:95%}
+.statsline{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;margin:0 0 7px}
+.progress{height:12px;border:1px solid #999;background:#eee;padding:1px;margin-bottom:13px}
+.progress div{height:100%;background:#153d96;transition:width .25s}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:12px}
+.question{padding:13px 15px 15px;background:var(--panel);border:3px double var(--border)}
+.question .prompt{font-weight:bold;font-size:15px;line-height:1.65;margin:14px 4px}
+.choice{display:flex;align-items:flex-start;gap:10px;padding:11px 8px;margin:4px 0;line-height:1.6;border:1px solid transparent;cursor:pointer}
+.choice:hover{background:#edf3fc;border-color:#cbd7ed}
+.choice.selected{background:#e0eaff;border:1px solid #6889c1}
+.choice input{margin:5px 0 0;accent-color:#143d96;flex-shrink:0}
+.choice:has(input:disabled){cursor:default}
+.locked .choice:not(.selected){opacity:.55}
+.question_actions{border-top:1px solid #d2d2d2;padding-top:13px;margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sidebar .inset{padding:10px;margin-bottom:12px}
+.sidebar h3{font-size:13px;text-align:center;background:#e1eaeb;border-bottom:2px solid #ccc;margin:-10px -10px 11px;padding:6px}
+.metric{margin:0 0 12px}
+.metric label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px}
+.meter{height:11px;background:#e5e5e5;border:1px solid #aaa;padding:1px}
+.meter div{height:100%;background:var(--blue);transition:width .25s}
+.metric:nth-child(odd) .meter div{background:var(--red)}
+.chapter_row{display:grid;grid-template-columns:19px 1fr;gap:6px;font-size:11px;padding:7px 0;border-bottom:1px solid #ddd}
+.chapter_row:last-child{border:0}
+.chapter_row .num{text-align:center;font-weight:bold;background:#e3e3e3;height:18px;line-height:18px}
+.chapter_row.current{font-weight:bold;color:#700016}
+.chapter_row.current .num{background:var(--burgundy);color:white}
+.chapter_row.done .num{background:var(--blue);color:white}
+.sign{background:#0000d1;border:5px solid var(--burgundy);text-align:center;color:white;padding:11px;margin-top:12px}
+.sign strong{font:bold 26px Arial;letter-spacing:2px}
+.sign p{font:bold 10px Arial;margin:5px 0 0}
+.bottom_strip{display:grid;grid-template-columns:1fr 170px 1fr;align-items:center;gap:12px;margin-top:14px}
+.bottom_strip .mini{padding:10px;background:#f8f8f8;border:3px double #c9c9c9;font-size:11px;text-align:center}
+.bottom_strip .sign{margin:0}
+.feedback_inline{background:#f8f8f8;border:3px double #c9c9c9;padding:15px;margin-top:14px}
+.feedback_inline h3{background:#e8fbff;text-align:center;border-bottom:1px solid #ccc;margin:-15px -15px 12px;padding:8px;font-size:15px}
+.effects{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+.effect{font-size:10px;background:#e0eaff;color:#163570;padding:3px 7px;border:1px solid #bdcbe0}
+.effect.negative{background:#f8e1e4;color:#8c1d2d;border-color:#dfbfc5}
+.lookingback{border-top:1px solid #ccc;margin-top:15px;padding-top:12px}
+.lookingback p{line-height:1.7}
+.lookingback .eyebrow{color:#700016}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.archive_entry{padding:15px;display:flex;flex-direction:column;align-items:flex-start}
+.archive_entry h3{font-size:17px;font-family:Georgia,serif;margin:7px 0}
+.archive_entry p{font-size:12px;line-height:1.65}
+.archive_entry button{margin-top:auto}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar h3{margin:0}
+input[type=search]{background:white;border:1px solid #aaa;padding:7px 9px;width:255px;max-width:100%;font-size:12px}
+.record{margin-bottom:12px}
+.record h3{font-size:16px;margin-bottom:9px}
+.record p{font-size:12px;line-height:1.6}
+.reading{max-width:760px;margin:auto}
+.reading p{font:16px/1.9 Georgia,serif;margin-bottom:20px}
+.reading h3{font:bold 22px/1.3 Georgia,serif;color:#700016;margin:29px 0 14px}
+.reading h1{font:bold 35px/1.15 Georgia,serif;text-align:center;margin:10px 0 15px}
+.reading .source_buttons{margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap}
+.reading .source_buttons button{font-size:11px}
+.result_banner{padding:22px;background:#f8f8f8;border:3px double #c9c9c9;text-align:center;margin-bottom:14px}
+.result_banner h3{font:bold 29px Georgia;color:#700016;margin:9px 0 14px}
+.result_banner p{max-width:760px;margin:0 auto 12px;line-height:1.7}
+.result_map{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:15px 0}
+.district{background:#e4e4e4;border:2px solid white;outline:1px solid #bbb;padding:15px 4px;text-align:center;font-size:11px;font-weight:bold;color:#777}
+.district.done{background:#254b9b;color:white}
+.district.current{background:#ad293c;color:white}
+.table{width:100%;border-collapse:collapse;background:white;font-size:12px;margin-top:12px}
+.table th,.table td{padding:8px;border:1px solid #bbb;text-align:left}
+.table th{background:#e8e8e8}
+dialog{width:calc(100% - 28px);max-width:650px;max-height:86vh;background:#f8f8f8;border:5px double #aeb4bd;color:#111;padding:0}
+dialog::backdrop{background:#0009}
+.dialog_head{background:#bfe6ff;border-bottom:3px double #aaa;position:sticky;top:0;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:bold;z-index:1}
+.dialog_head button{font-size:11px;padding:3px 8px}
+.dialog_body{padding:20px}
+.dialog_body p{line-height:1.75}
+.dialog_body h3{font-size:15px;color:#700016}
+.status{font-size:10px;min-height:16px;text-align:center;color:#555;margin-top:8px}
+details{background:#f8f8f8;border:3px double #c9c9c9;padding:13px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:bold}
+details p{margin:12px 0 0;line-height:1.7}
+.empty{text-align:center;padding:45px 15px}
+hr{border:0;border-top:1px solid #ccc;margin:22px 0}
+@media(max-width:760px){body{padding:5px}.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sidebar .inset{margin:0}.sidebar .inset:last-child{grid-column:1/-1}.intro_top{grid-template-columns:210px 1fr}.campaign_poster strong{font-size:36px}.page{padding:9px}.bottom_strip{grid-template-columns:1fr 150px 1fr}.menu button{padding:7px 10px}}
+@media(max-width:530px){.intro_top,.intro_bottom,.grid{grid-template-columns:1fr}.campaign_poster{min-height:190px}.sidebar{grid-template-columns:1fr}.banner{padding:15px 48px}.flag{width:30px;height:24px}.flag.left{left:7px}.flag.right{right:7px}.banner p{letter-spacing:1px;font-size:9px}.banner h1{font-size:26px}.menu button{font-size:11px;padding:8px}.bottom_strip{grid-template-columns:1fr}.bottom_strip .mini{display:none}.bottom_strip .sign{max-width:210px;margin:auto;width:100%}.quote_bar{font-size:11px}.question{padding:11px}.choice{font-size:13px}.game_header h2{font-size:23px}.reading h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:white;padding:0}.container{border:0;width:100%}.banner,.menu,.quote_bar,.game_header,.sidebar,button,.bottom_strip,.toolbar,dialog{display:none!important}.game_window,.inset{background:white;border:0;margin:0}.reading{max-width:none}.reading p{font-size:12pt}.page{padding:0}}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="banner">
+<div class="flag left" aria-hidden="true"></div>
+<h1>The Revision Trail</h1>
+<p>AIDEN 2026 · THE CAMPAIGN FOR A BETTER ARGUMENT</p>
+<div class="flag right" aria-hidden="true"></div>
+</header>
+<div class="quote_bar" id="quoteBar">“If it matches I’m done” — Me, before I had a few more questions.</div>
+<nav class="menu" id="nav" aria-label="Main navigation"></nav>
+<div class="game_window">
+<div class="game_header"><h2 id="screenTitle">The Revision Trail: 2026</h2><p id="screenSub">CORE 111 · Breckenridge · Fall Semester</p></div>
+<main class="page" id="app"></main>
+</div>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle">
+<div class="dialog_head"><span id="modalTitle"></span><button id="closeModal" type="button">Close</button></div>
+<div class="dialog_body" id="modalBody"></div>
+</dialog>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chapters=[
+["My starting point","I have a plan. Is that enough?"],
+["The sailor problem","I see the contrast. Now what?"],
+["Finding my argument","Lou becomes the threat."],
+["The revision campaign","Same behavior. Different consequences."],
+["Am I done?","What I’m taking with me."]
+];
+const metrics=["Clarity","Depth","Connection","Confidence"];
+const O=(text,response,delta,tag)=>({text,response,delta,tag});
+const Q=(id,ch,title,prompt,source,reflection,options)=>({id,ch,title,prompt,source,reflection,options});
+const notes=[
+{id:"process",type:"MY FREEWRITE",location:"Notebook · pages 5–6",title:"If it matches, I’m done",
+quote:"If it matches I’m done",
+text:"I described my process pretty simply: outline my argument, draft the essay, and go back through it to make sure it matched. If it did, I was done. If it didn’t, I would cut something or add more information.",
+meaning:"Looking back, I was checking the essay against the plan. I wasn’t really asking whether the plan needed to change. That became a useful way for me to think about the difference between proofreading an essay and revising its argument."},
+{id:"relationship",type:"MY FREEWRITE",location:"Notebook · pages 5–6",title:"Knowing where to go",
+quote:"My writing is best if I know where to go",
+text:"I wrote that it is easier for me to write when I’m interested in the subject and know my direction. When I don’t know where I’m going, it is harder to feel confident enough to build on my ideas. I also wrote about feeling empowered when the subject matters to me or my community.",
+meaning:"This helps explain why I like having a clear plan. It also gives me something to question: am I sticking with an interpretation because the evidence supports it, or because I’m comfortable with it?"},
+{id:"method",type:"MY CLASS NOTES",location:"Notebook · page 1",title:"Detail → effect → significance",
+quote:"Detail → Effect → Significance",
+text:"My notes break close reading into three moves: notice a detail, explain what it does, and explain why it matters. I also wrote down questions, trouble spots, interpretation, and argument.",
+meaning:"Writing the steps down was easier than consistently following them. I could notice a feature and explain its effect, but the significance was where I sometimes stopped too early."},
+{id:"stuck",type:"MY FREEWRITE",location:"Notebook · page 9",title:"My brain is stuck",
+quote:"my brain is stuck",
+text:"I was writing about the dull or robotic community and the sailor in “Disillusionment of Ten O’Clock.” Then I wrote that my brain was stuck. After that, I kept going and considered whether the sailor might be tired and unable to get ordinary rest.",
+meaning:"The next idea wasn’t automatically a strong interpretation. What matters is that the thinking didn’t actually end where I said I was stuck. I still had to decide which possibility was worth developing."},
+{id:"a2prep",type:"MY PREWRITING",location:"Notebook · pages 10–11",title:"One main argument",
+quote:"one main argument instead of multiple observations",
+text:"Before A2, I wanted to connect the poem’s single block of text, punctuation, missing colors, and sailor to one main argument. I also wanted to explain the structure instead of just summarize the images.",
+meaning:"I knew what I wanted the essay to do. The finished essay and your feedback show that knowing the goal and actually reaching it were different things."},
+{id:"a2",type:"MY A2 + YOUR FEEDBACK",location:"A2 · pages 1–4",title:"The sailor is still asleep",
+quote:"At the same time, the sailor’s imagination only exists while he is asleep.",
+text:"My essay contrasted the residents’ conformity with the sailor’s imagination. I noticed that his freedom only happens in a dream, but I mostly returned to the idea that another way of seeing was possible. You praised my clear writing and attention to the poem, but said the observations did not fully come together into one original reading.",
+meaning:"I had found something that could complicate my thesis. I mentioned it, but I didn’t really let it change the argument. That is a more specific problem than just saying the essay needed more detail."},
+{id:"film",type:"MY FILM FREEWRITES",location:"Notebook · pages 16 and 18",title:"Learning how to watch",
+quote:"whether he exposes the industry’s priorities",
+text:"On October 12, I wrote about paying attention to camera choices I hadn’t really considered before. In the comparison of Nightcrawler and Good Time, I also asked whether Lou was an exception or whether he exposed the industry’s priorities.",
+meaning:"That question helped move the essay beyond saying Lou is a bad person. I could ask why a business would reward him for the way he treats people."},
+{id:"a3",type:"MY A3 + YOUR FEEDBACK",location:"A3 · pages 1–7",title:"The threat KWLA pays for",
+quote:"What seems to be trespassing with bolt cutters seems to be ambition with a camera.",
+text:"In A3, I argued that Lou becomes the intruder KWLA teaches its audience to fear. I connected fences, police tape, private homes, the camera, and the newsroom. You liked that observation but asked what made the opening different from the rest of the movie. You also pointed out repetition.",
+meaning:"I had a stronger central argument, but I kept proving it in similar ways. I needed each example to add something instead of just being another place where Lou crosses a boundary."},
+{id:"a4",type:"MY A4",location:"Revised essay · pages 1–8",title:"What changes at the scrapyard?",
+quote:"The owner buys Lou’s stolen material but still sees his criminality as a reason not to hire him.",
+text:"In A4, I developed the difference between the scrapyard and KWLA. The owner buys what Lou steals but refuses to hire him. KWLA keeps buying his footage and gives him a way to turn his behavior into a career. I also developed the flashlight comparison, Nina’s dinner scene, Rick’s dependence on Lou, and the ending.",
+meaning:"The point became more specific. Lou’s behavior does not suddenly become better. What changes is what other people are willing to reward, and the authority those rewards give him."},
+{id:"nov4",type:"MY NOVEMBER 4 FREEWRITE",location:"Notebook · page 21",title:"My strongest essay still needed work",
+quote:"my A3 was the strongest assignment I submitted",
+text:"I wrote that I already thought A3 was my strongest assignment before getting feedback. I also identified concision, repetition, and developing a thesis beyond the obvious as things to keep working on.",
+meaning:"I didn’t have to think the essay was bad to revise it. I could be confident in the main observation and still see that I hadn’t finished developing it."},
+{id:"cohesion",type:"MY NOTES ON REVISION",location:"Notebook · pages 16–17",title:"Repeat—with a difference",
+quote:"with a difference",
+text:"My cohesion notes mention transitions, pointing words, key terms, and repeating yourself with a difference. The reverse-outline handout asks what each paragraph actually does, including whether it repeats an earlier claim or starts an idea it never finishes.",
+meaning:"The problem isn’t using the same idea more than once. It’s returning to it without adding anything. A reverse outline gives me a way to check that."}
+];
+const questions=[
+Q("q1",0,"I like knowing where I’m going.","I’m starting an essay. Before I write, what would help me get moving?","relationship",
+"In my early freewrite, I connected having a direction with feeling comfortable about the result. That makes sense, but it also gives me a question for the rest of the semester: what happens when the evidence takes me somewhere I didn’t plan?",
+[O("I’ll settle on a thesis and outline the whole essay.","I have a clear route now. The next question is whether I’ll let that route change if I notice something that doesn’t fit.",[2,0,3,5],"plan"),
+O("I’ll collect everything that seems interesting first.","I have more to work with, but I still need to decide what connects these observations.",[0,2,-1,-1],"collect"),
+O("I’ll start with a question and a rough plan.","I have a direction without pretending I already know the full answer.",[1,3,2,-1],"revise")]),
+Q("q2",0,"It matches the outline.","I’ve finished a draft, and it follows my outline. What am I checking next?","process",
+"I literally wrote, “If it matches I’m done.” Looking back, that gives the outline a lot of authority. An essay could do everything I planned and still leave an important question unanswered.",
+[O("I’ll make sure I covered every point.","I’ve followed the plan. I haven’t checked whether the plan itself was enough.",[2,0,2,4],"plan"),
+O("I’ll ask whether the argument actually works.","Now I’m checking the reasoning, not just whether I completed the outline.",[2,4,3,-1],"revise"),
+O("I’ll see if I can fit in another example.","I might have more evidence, but another example won’t automatically make the explanation stronger.",[0,1,0,2],"collect")]),
+Q("q3",0,"I noticed it. So what?","My notes say “Detail → Effect → Significance.” I’ve found a repeated word. What do I do with it?","method",
+"These steps were in my notes early on. The harder part was following through. Naming a technique shows that I noticed it. I still have to explain what the reader understands because of it.",
+[O("I’ll explain what it does and why that matters.","The observation is starting to become an argument.",[2,4,2,0],"revise"),
+O("I’ll find more repeated words.","I’m making the pattern clearer, but I still need to explain its significance.",[1,2,0,1],"collect"),
+O("I’ll say what theme it represents.","I have a possible direction. Now I need to show how the language gets me there.",[1,0,1,3],"plan")]),
+Q("q4",0,"This doesn’t fit.","I notice a detail that could be important, but it doesn’t fit my thesis. What happens to it?","relationship",
+"This is where liking a clear direction can become a problem. If I only keep details that fit, I might end up protecting my first idea instead of developing the best reading I can.",
+[O("I’ll leave it out so the essay stays focused.","The essay stays consistent, but I may have left out the detail that could make it more interesting.",[2,-2,2,4],"plan"),
+O("I’ll mention it in its own paragraph.","The detail is there, but it could stay separate from the actual argument.",[0,2,-2,0],"collect"),
+O("I’ll test whether my thesis needs to change.","The argument feels less settled, but I’m giving the evidence a chance to do something.",[0,4,2,-3],"revise")]),
+Q("q5",0,"One more pass.","I have time to go through the draft again. What question should guide me?","process",
+"In the process freewrite, I already considered spending more time on revision. The important part is what I do with that time. Rereading only helps if I’m asking questions that can actually change the essay.",
+[O("What does each paragraph add?","I can start seeing where the essay develops and where it circles back.",[3,3,4,0],"revise"),
+O("Does everything sound polished?","The sentences might improve, while the argument stays exactly where it was.",[3,0,1,2],"plan"),
+O("Did I include everything I noticed?","I’m checking coverage. I still need to check which observations deserve space.",[0,1,-2,2],"collect")]),
+Q("q6",1,"The poem has a pretty clear contrast.","I’m writing A2 on “Disillusionment of Ten O’Clock.” What question is going to hold this essay together?","a2prep",
+"I wanted one argument instead of a list of observations. My final essay connected conformity with imagination, but your feedback pushed me to find something harder within that contrast.",
+[O("How do the residents and the sailor represent conformity and imagination?","That is a clear starting point. I’ll need a complication to take it beyond the basic contrast.",[2,1,3,4],"plan"),
+O("How free is the sailor if his escape only happens while he’s asleep?","Now I have a problem that could change how I understand the ending.",[1,4,3,-1],"revise"),
+O("What do all the different images mean?","I have several things to discuss, but they still need to become one explanation.",[0,2,-2,1],"collect")]),
+Q("q7",1,"One block of text.","There are no stanza breaks. How far do I take that observation?","a2",
+"In A2, I connected the single stanza with uniformity. But the poem also has punctuation and line breaks inside that block. I could get more out of the structure by explaining how those features work together.",
+[O("I’ll say the single stanza shows conformity.","It is a readable connection, but I’m moving past it pretty quickly.",[2,0,1,3],"plan"),
+O("I’ll describe the poem’s appearance more closely.","The description is more precise. The significance still needs work.",[1,1,0,1],"collect"),
+O("I’ll ask how the internal breaks complicate that uniformity.","The structure is becoming something to explain, instead of a feature with one obvious meaning.",[1,4,3,-1],"revise")]),
+Q("q8",1,"The colors aren’t there. But I can picture them.","Stevens names bright colors while telling me the residents don’t wear them. What could I do with that?","a2",
+"My essay explained that the colors were rejected possibilities. Looking back, another question is worth testing: if the colors are absent from the neighborhood, why does the poem make them so easy for the reader to imagine?",
+[O("I’ll list more things the residents don’t have.","The pattern becomes clearer, but I might be making the same point again.",[1,1,0,2],"collect"),
+O("I’ll explore the difference between what the residents lack and what the reader imagines.","That could give the absence of color a more complicated role.",[1,4,2,-1],"revise"),
+O("I’ll use the colors to show how dull the residents are.","The example supports the contrast I already have.",[2,0,2,3],"plan")]),
+Q("q9",1,"My brain is stuck.","That is what I write in the freewrite. What do I do next?","stuck",
+"What I like about this page is that I kept writing after saying I was stuck. I considered whether the sailor might be exhausted. That wasn’t a finished interpretation, but the page shows that being unsure didn’t mean I had no more ideas.",
+[O("I’ll keep trying possibilities and test them later.","I don’t have to prove every idea the moment I write it down.",[0,3,1,-1],"revise"),
+O("I’ll go back to the point I’m most confident about.","I have a clearer direction again. I might also be returning to the same limit.",[1,0,2,4],"plan"),
+O("I’ll keep adding details until something clicks.","I have more material, but at some point I’ll need to choose a question.",[0,2,-1,0],"collect")]),
+Q("q10",1,"He’s still asleep.","I argue that the sailor represents imaginative freedom. Then I notice that this freedom only happens in a dream. What now?","a2",
+"This is the complication you pointed out in your feedback. I noticed it and included it, but I didn’t really let it change my reading. The sentence opened a question that the rest of the paragraph needed to answer.",
+[O("I’ll acknowledge it, then return to the colorful imagery.","The complication is on the page, but it hasn’t changed much.",[1,0,1,3],"repeat"),
+O("I’ll ask what kind of freedom the poem is actually offering.","Now the sleep detail can affect my interpretation of the ending.",[1,5,3,-2],"revise"),
+O("I’ll add more about the tiger and red weather.","I’m developing the vivid image while leaving the limitation in place.",[1,1,0,2],"collect")]),
+Q("q11",1,"These paragraphs are related. Are they connected?","I have paragraphs about structure, colors, clothing, the sailor, and the ending. How do they become one argument?","a2prep",
+"I already knew I wanted the details to connect. The problem was making them build on one another. Writing about the same broad contrast in every paragraph isn’t quite the same as developing one reading.",
+[O("I’ll add transitions between them.","The order is easier to follow, but transitions can’t do all the reasoning for me.",[3,0,1,2],"plan"),
+O("I’ll repeat conformity versus imagination in each paragraph.","The thesis stays visible. It might also stay in the same place.",[1,0,2,3],"repeat"),
+O("I’ll give each paragraph a different job in answering the same question.","Now the paragraphs have a reason to appear together and in this order.",[2,3,5,0],"revise")]),
+Q("q12",1,"The feedback is clear.","You say A2 is attentive and convincing, but the observations don’t fully become one original reading. What do I take from that?","a2",
+"You had already praised my clear, direct writing. I don’t need to pretend everything about A2 was weak. The next step was developing the problem further, especially when I noticed something that complicated my own thesis.",
+[O("My writing is clear, but I need to pursue the difficult part further.","That gives me a specific next step without ignoring what already works.",[2,4,3,1],"revise"),
+O("I mostly need more pages and longer paragraphs.","More space could help, but I still have to decide what to do with it.",[1,0,0,3],"collect"),
+O("I should state my thesis more confidently.","The claim might sound stronger without explaining anything new.",[1,0,1,4],"repeat")]),
+Q("q13",2,"Now I have to watch differently.","For A3, I’m analyzing film. Where do I start?","film",
+"In my October 12 freewrite, I wrote about noticing camera choices I hadn’t paid attention to before. That changed what counted as evidence. A scene mattered partly because of how the film made me see it.",
+[O("I’ll summarize the important scenes.","The plot is clear, but the analysis still needs to explain the filmmaking.",[2,0,1,3],"plan"),
+O("I’ll choose a camera or lighting choice and explain its effect.","I have a specific feature I can connect to meaning.",[2,3,2,0],"revise"),
+O("I’ll make a list of all the techniques I can find.","I have plenty of possibilities. Now I need to select the ones that help my argument.",[0,2,-1,0],"collect")]),
+Q("q14",2,"Is Lou the exception?","In my mini-assignment, I ask whether Lou is an exception or exposes the industry’s priorities. Which direction should I follow?","film",
+"This question gave me something larger than Lou’s personality to write about. He behaves badly, but the movie also shows people paying for the results. That relationship became important to my argument.",
+[O("I’ll explain why the station makes his behavior profitable.","I can connect the individual to the business rewarding him.",[1,4,3,0],"revise"),
+O("I’ll explain how immoral Lou is.","That is supportable, but it leaves the station’s role less developed.",[2,0,1,3],"plan"),
+O("I’ll list everyone who manipulates someone.","I’m finding a pattern. I still need to explain why it matters.",[0,2,-1,1],"collect")]),
+Q("q15",2,"Why begin with a thief?","Lou cuts through a fence before he becomes a cameraman. Why should my essay spend time on that opening?","a3",
+"My A3 connected the opening to Lou’s later invasions. A4 needed to go further and explain what the beginning establishes that the later scenes can’t establish on their own.",
+[O("It shows that he was already willing to break the law.","That connects the opening to the rest of the movie, but it doesn’t fully explain what makes it different.",[2,1,2,3],"repeat"),
+O("There are enough details for several paragraphs.","There is material here. I still need a reason for the reader to care about this scene in particular.",[0,1,-1,1],"collect"),
+O("It shows behavior that initially limits his opportunities, before that behavior helps him succeed.","Now the opening can explain a change in what happens to Lou, even when his conduct stays similar.",[1,4,3,-1],"revise")]),
+Q("q16",2,"The flashlight catches him.","The guard’s flashlight creates a blue-green flare across the image. How do I make that detail matter?","a4",
+"At first, I focused on the tension and the way the light exposes Lou. In A4, I connected that to his later control over other people’s exposure. The comparison gives the lighting a more specific role.",
+[O("I’ll say it creates tension.","That explains an effect. I still need to connect it to the larger argument.",[1,0,0,2],"plan"),
+O("I’ll compare Lou being exposed here with him exposing other people later.","The detail can help explain how control over visibility becomes power.",[2,4,3,0],"revise"),
+O("I’ll describe the flare in more detail.","The reader can picture it more clearly, but I still need to explain the payoff.",[1,1,0,1],"collect")]),
+Q("q17",2,"The intruder is on the payroll.","KWLA sells fear of people invading protected spaces. Lou gets footage by invading those spaces. What do I do with that irony?","a3",
+"This was the central observation you praised in A3. It gave the essay a stronger center than A2 had. My next challenge was making that center generate different questions instead of the same conclusion over and over.",
+[O("I’ll restate it at the end of every paragraph.","The argument is impossible to miss. It may also stop moving.",[1,0,2,4],"repeat"),
+O("I’ll put it in the introduction and let the body cover other things.","The thesis could become disconnected from the actual analysis.",[0,1,-3,1],"collect"),
+O("I’ll use it to ask how each scene develops a different kind of intrusion.","The same main idea can now support different analytical moves.",[2,4,4,0],"revise")]),
+Q("q18",2,"Another boundary. Another paragraph?","I’ve already discussed fences, police tape, and private homes. What should come next?","cohesion",
+"This is where repetition became an issue. Each scene fit my thesis, but that didn’t mean each explanation added something. My notes about repeating with a difference give me a way to check that.",
+[O("I’ll add one more example of Lou ignoring a boundary.","The pattern is stronger, but the reader may already believe it.",[1,1,0,3],"repeat"),
+O("I’ll explain how framing gives Lou control over what the viewer receives.","That adds a different kind of control to the argument.",[2,4,3,0],"revise"),
+O("I’ll include an important scene I haven’t mentioned yet.","It might belong, but I need a reason beyond covering more of the movie.",[0,1,-1,1],"collect")]),
+Q("q19",2,"This is my strongest essay.","I think A3 is my strongest assignment so far. Does that change how I approach revision?","nov4",
+"My November 4 freewrite says I already thought A3 was my strongest assignment before getting feedback. I still named things to work on. I could believe in the central idea without treating the essay as finished.",
+[O("I’ll revise it because the idea is worth developing further.","Confidence gives me something to build on instead of a reason to stop.",[2,3,3,3],"revise"),
+O("I’ll mostly check grammar now.","The sentences could improve while the argument’s limits stay in place.",[3,0,1,5],"plan"),
+O("I’ll add more examples to prove the point.","More evidence may help, but repetition is already part of the problem.",[1,1,0,3],"collect")]),
+Q("q20",3,"But how is the opening different?","That is the question in your A3 feedback. What revision would actually answer it?","a3",
+"This pushed me from explaining similarities to explaining differences. The scrapyard became important because the owner pays Lou for the metal but still refuses to hire him. KWLA gives him a different kind of opportunity.",
+[O("I’ll refer back to the opening more often.","The scene is more visible, but I haven’t necessarily explained anything new about it.",[1,0,1,3],"repeat"),
+O("I’ll compare the scrapyard’s rejection with KWLA’s continuing rewards.","That gets directly at why the opening matters to the argument about success.",[2,5,4,0],"revise"),
+O("I’ll give a longer summary of what happens.","The reader has more context, but the question still needs an answer.",[2,0,0,2],"collect")]),
+Q("q21",3,"He buys the metal. He won’t hire the thief.","How do I describe the scrapyard owner without making the contrast too simple?","a4",
+"I wrote that the owner buys Lou’s stolen material but still sees his criminality as a reason not to employ him. That distinction matters. I don’t have to make the owner completely ethical for his refusal to mean something.",
+[O("I’ll make the scrapyard the good business and KWLA the bad one.","The contrast is easy to understand, but it ignores the owner buying what Lou steals.",[1,-2,1,4],"plan"),
+O("I’ll say both buyers are the same because they both pay him.","That catches a similarity and loses the difference in employment and opportunity.",[1,0,1,3],"repeat"),
+O("I’ll explain what each buyer accepts, what each refuses, and what follows.","The comparison is more precise without losing the contradiction.",[3,5,4,0],"revise")]),
+Q("q22",3,"The camera isn’t just another pair of cutters.","I compared the camera with the bolt cutters. How can I develop that comparison?","a4",
+"The tools connect Lou’s earlier theft with his later work. But the camera alone doesn’t explain his success. Nina and KWLA give him a market for what he gets, and that changes what his behavior can achieve.",
+[O("I’ll explain how the buyers make the camera professionally valuable.","The comparison now includes the relationships that turn his behavior into work.",[2,4,4,0],"revise"),
+O("I’ll restate that both tools help him cross boundaries.","The comparison stays clear, but the explanation stays similar.",[2,0,1,3],"repeat"),
+O("I’ll add more description of the equipment.","The objects become more visible, though their significance still needs work.",[1,1,0,2],"collect")]),
+Q("q23",3,"Someone does object.","Frank questions the invasion of privacy. The station uses the footage anyway. What does that add?","a4",
+"This made KWLA’s responsibility more specific. The station doesn’t have to be unanimous. Someone can recognize the problem, and the footage can still be valuable enough for the decision-makers to use.",
+[O("I’ll say everyone at KWLA has the same priorities.","That makes the point simpler than the scene allows.",[1,-2,-1,4],"plan"),
+O("I’ll explain how an objection can be recognized without deciding the outcome.","Now the scene shows how the business chooses to proceed.",[2,4,4,0],"revise"),
+O("I’ll treat it as one more example of Lou invading privacy.","That connection is there, but it misses what the newsroom’s response adds.",[1,0,1,2],"repeat")]),
+Q("q24",3,"The dinner scene changes the boundary.","I add Lou’s conversation with Nina. What does this new section need to explain?","a4",
+"The dinner scene let me move beyond physical space. Lou uses Nina’s dependence on his footage to pressure her personally. The point isn’t that she deserves it. The point is how a business relationship gives him leverage.",
+[O("I’ll argue that Nina is getting what she deserves.","That turns the analysis into blame and loses the explanation of coercion.",[0,-3,-1,4],"plan"),
+O("I’ll say he crosses another boundary.","That makes the connection, but I still need to explain the power behind it.",[1,1,1,2],"repeat"),
+O("I’ll explain how her dependence on the footage gives him leverage.","The example develops another way exploitation works.",[2,5,4,0],"revise")]),
+Q("q25",3,"Rick works for him.","Lou sends Rick toward the crashed vehicle and then films him after he is shot. What makes this different from filming a stranger?","a4",
+"In A4, I focused on Rick depending on Lou for pay and information about danger. Lou doesn’t just find someone suffering. His authority helps create the situation that becomes footage.",
+[O("I’ll explain how Lou’s authority helps produce what he records.","The argument now includes the difference between finding an opportunity and creating one.",[2,5,4,0],"revise"),
+O("I’ll conclude that Lou values footage over people.","That is true to the argument, but it is also something I’ve already established.",[2,1,1,3],"repeat"),
+O("I’ll make the chase description more dramatic.","The scene becomes vivid, while the employment relationship remains less developed.",[1,1,0,2],"collect")]),
+Q("q26",3,"I’ve said this three times.","A paragraph keeps explaining that suffering becomes a product. What should I change?","cohesion",
+"This connects directly to your comments about repetition. I don’t just need different words. I need to ask whether the sentences do different things. If they all reach the same conclusion, I can use that space better.",
+[O("I’ll replace the repeated words with synonyms.","It sounds different, but it could still be the same explanation.",[2,0,0,3],"repeat"),
+O("I’ll keep the strongest sentence and develop what makes this example different.","The paragraph can get shorter in one place and deeper in another.",[4,4,4,0],"revise"),
+O("I’ll delete the entire paragraph.","I might remove the repetition, but I could lose useful evidence too.",[1,-1,-2,2],"plan")]),
+Q("q27",3,"Now he’s the one hiring.","At the end, Lou trains new employees. Why return to the scrapyard here?","a4",
+"The contrast is stronger than failure followed by success. At the beginning, someone refuses to employ Lou because he is a thief. At the end, Lou gets to define what work means for other people.",
+[O("I’ll say he finally gets the success he wanted.","That explains the career arc, but not the authority he gains.",[2,1,2,3],"plan"),
+O("I’ll say he has become a completely different person.","That clashes with my argument about his exploitative habits continuing.",[0,-2,-1,4],"plan"),
+O("I’ll explain how the rejected thief becomes someone who can direct other workers.","The ending now adds a specific change in power.",[2,5,4,0],"revise")]),
+Q("q28",4,"What actually improved?","For A5, I need to explain my growth. Which claim can I support?","a2",
+"You already praised my clear writing in A2. My reflection is more convincing if I acknowledge that. The change I can show is in how specifically I develop and connect my observations.",
+[O("I couldn’t write clearly before, and now I can.","That would give me a simple story, but it wouldn’t match your early feedback.",[1,-2,-1,4],"plan"),
+O("I got better at explaining complications and differences.","I can support that with the sleeping sailor and the scrapyard comparison.",[3,4,4,1],"revise"),
+O("My essays got longer, so they got better.","The length changed. I still need to show what the extra explanation accomplished.",[1,0,0,3],"collect")]),
+Q("q29",4,"The notebook belongs in this too.","How do I use my freewrites as evidence instead of just mentioning them?","process",
+"The early process entry gives me something concrete to compare with A4. I can put my old completion test beside a revision that changes what the essay explains. That makes the process part of the argument.",
+[O("I’ll compare my old completion test with the way I revised A4.","Now the freewrite and the finished essay help explain the same change.",[2,4,4,0],"revise"),
+O("I’ll say I did a lot of freewriting.","That tells the reader I completed the work, but not what I learned from it.",[1,0,0,2],"collect"),
+O("I’ll say freewriting always made everything easier.","That doesn’t really fit the page where I wrote that my brain was stuck.",[1,-1,0,4],"plan")]),
+Q("q30",4,"Did I just become more confident?","A5 also asks about my relationship with writing. How should I explain that?","relationship",
+"My early freewrite connects confidence with direction. The November entry shows that I could feel good about A3 and still want to revise it. That is more accurate than saying uncertainty just disappeared.",
+[O("I’ll say I don’t feel uncertain anymore.","That goes further than the evidence I have.",[1,-2,-1,5],"plan"),
+O("I’ll leave feelings out and focus on the essays.","I’d be leaving out part of the assignment and part of what the notes show.",[2,0,-1,2],"plan"),
+O("I’ll explain how confidence and revision can exist at the same time.","That connects my experience with specific writing decisions.",[2,4,3,1],"revise")]),
+Q("q31",4,"What do I still need to work on?","I’m ending the semester. What is a useful next step?","cohesion",
+"I don’t need to claim I permanently solved repetition or underdeveloped ideas. I can name a practice that helps me notice them. Reverse outlining gives me a way to ask what every paragraph actually contributes.",
+[O("I’ll reverse-outline drafts and check what each paragraph adds.","That is a specific action connected to a specific problem.",[3,3,4,1],"revise"),
+O("I’ll make every future essay perfect.","It sounds ambitious, but it doesn’t tell me what to do differently.",[0,0,0,4],"plan"),
+O("I’ll always use more examples.","Sometimes more evidence helps. Sometimes I need to do more with the evidence I already have.",[1,1,0,2],"collect")]),
+Q("q32",4,"It matches the outline. Am I done?","I’m back at the question I started with. My essay follows the plan. Is that enough?","process",
+"My answer needs to be more demanding now. I still want a clear direction, but I also need to ask whether each paragraph adds something, whether I’ve dealt with the difficult evidence, and whether the plan still works.",
+[O("Yes. I did what I planned to do.","I have a clear finish line. The original plan is still making the final decision.",[2,0,2,5],"plan"),
+O("Not until I’ve included every observation.","I’m committed to coverage. I still need to decide what matters most.",[0,2,-2,1],"collect"),
+O("Not yet. I need to check the reasoning, the paragraph roles, and the plan itself.","I’m treating the draft as something that can change what I thought I was going to argue.",[3,5,5,2],"revise")])
+];
+const branches={
+q4:{choice:0,q:Q("b1",0,"I keep thinking about that detail.","I left out the detail that didn’t fit. It still seems important. What now?","method",
+"This is the question underneath my early preference for a clear direction. A detail doesn’t become irrelevant just because it makes my first interpretation less comfortable.",
+[O("I’ll ask what assumption made it seem irrelevant.","I’m testing the argument instead of only testing whether the detail fits it.",[1,4,2,-1],"revise"),
+O("I’ll keep it out unless there is extra space.","Space is deciding what belongs before I’ve decided what the detail could explain.",[1,0,1,3],"plan"),
+O("I’ll put it in a quick aside.","The detail survives, but the main claim doesn’t have to respond.",[1,1,0,1],"collect")])},
+q10:{choice:0,q:Q("b2",1,"What happens after “at the same time”?","I’ve admitted that the sailor is asleep. The next sentence returns to my original point. How could I do more?","a2",
+"I can acknowledge a complication without really answering it. This is a useful place to slow down, because the sentence after the complication decides whether it changes anything.",
+[O("I’ll use a stronger transition.","The connection sounds clearer, but the interpretation stays similar.",[2,0,0,2],"plan"),
+O("I’ll explain how a dream changes the kind of escape the poem offers.","The observation starts doing real work in the reading.",[1,4,3,-1],"revise"),
+O("I’ll return to the tiger image.","The vividness is still there. The limit is still there too.",[1,1,0,2],"repeat")])},
+q20:{choice:0,q:Q("b3",3,"More references. Same question.","I’ve mentioned the opening more often. I still need to explain what makes it different. Where should I look?","a4",
+"Responding to feedback means understanding the question behind it. Making the opening more prominent wouldn’t answer the question unless I changed what I was saying about it.",
+[O("I’ll distinguish getting paid for stolen goods from getting a continuing professional role.","That gives the comparison a specific point.",[2,4,4,0],"revise"),
+O("I’ll insist more strongly that the scene is important.","The claim gets louder, but the explanation doesn’t get deeper.",[1,0,1,3],"repeat"),
+O("I’ll add another detail proving Lou is immoral.","I have more support for something the reader probably already accepts.",[1,1,0,2],"collect")])}
+};
+const KEY="revision-trail-classic-2026-v1";
+let state={started:false,history:[],feedback:false,approach:"open"},view="campaign",selection=null,query="";
+const tabs=[["campaign","Play Campaign"],["notebook","My Notebook"],["record","My Decisions"],["reflection","My Reflection"],["guide","How to Play"]];
+function getQuestion(id){return questions.find(q=>q.id===id)||Object.values(branches).map(x=>x.q).find(q=>q.id===id)}
+function route(history=state.history){
+const result=[];
+for(const q of questions){
+result.push(q);
+const b=branches[q.id],answer=history.find(e=>e.id===q.id);
+if(b&&answer&&answer.choice===b.choice)result.push(b.q);
+}
+return result;
+}
+function current(){return state.feedback?getQuestion(state.history[state.history.length-1].id):route()[state.history.length]}
+function finished(){return state.started&&!state.feedback&&state.history.length>=route().length}
+function ordered(q){const shift=(Number(q.id.replace(/\D/g,""))||0)%3;return q.options.slice(shift).concat(q.options.slice(0,shift))}
+function scores(){
+const s=state.approach==="plan"?[45,33,42,65]:state.approach==="explore"?[38,39,34,52]:[42,35,38,58];
+state.history.forEach(e=>getQuestion(e.id).options[e.choice].delta.forEach((d,i)=>s[i]+=d));
+return s.map(n=>Math.max(5,Math.min(99,n)));
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}}
+function load(){
+try{
+const s=JSON.parse(localStorage.getItem(KEY));
+if(!s||!Array.isArray(s.history))return;
+const valid=[];
+for(const e of s.history){
+const expected=route(valid)[valid.length];
+if(!expected||expected.id!==e.id||!Number.isInteger(e.choice)||e.choice<0||e.choice>2)break;
+valid.push({id:e.id,choice:e.choice});
+}
+state={started:!!s.started||!!valid.length,history:valid,feedback:!!s.feedback&&!!valid.length,approach:["open","plan","explore"].includes(s.approach)?s.approach:"open"};
+}catch(e){}
+}
+function sourceButton(id,label="Open my notes"){return `<button class="linkbutton" data-source="${esc(id)}" type="button">${esc(label)}</button>`}
+function showModal(title,html){
+$("#modalTitle").textContent=title;$("#modalBody").innerHTML=html;
+if(!$("#modal").open)$("#modal").showModal();
+}
+function openSource(id){
+const n=notes.find(n=>n.id===id);if(!n)return;
+showModal(n.title,`<div class="eyebrow">${esc(n.type)}</div><p class="small">${esc(n.location)}</p><blockquote class="quote">${esc(n.quote)}</blockquote><h3>What I wrote</h3><p>${esc(n.text)}</p><h3>What I see now</h3><p>${esc(n.meaning)}</p>`);
+}
+function navigate(v){view=v;selection=null;render();window.scrollTo(0,0)}
+function renderNav(){
+$("#nav").innerHTML=tabs.map(([id,t])=>`<button data-view="${id}" class="${view===id?"active":""}" ${view===id?'aria-current="page"':""}>${t}${id==="record"&&state.history.length?` (${state.history.length})`:""}</button>`).join("");
+}
+function sign(){return `<div class="sign"><strong>AIDEN</strong><p>CORE 111 · 2026</p></div>`}
+function intro(){
+return `<section class="inset"><h3 class="section_title">Do I have what it takes to write a better argument?</h3><div class="intro_top"><div class="campaign_poster"><div class="stars">★ ★ ★</div><strong>AIDEN</strong><div class="year">2026</div><div class="slogan">A CLEARER ARGUMENT.<br>ONE MORE REVISION.</div></div><div class="intro_text"><h3>I had a plan. Then I got feedback.</h3><p>I started the semester with a pretty simple idea: outline the essay, write it, and make sure it matches. This is what happened when that stopped being enough.</p><p>I’m working through my freewrites, A2, A3, and A4. Along the way, I have to decide what to notice, which questions to pursue, and whether my first idea is really the best one.</p><ul><li>32 main decisions across five chapters.</li><li>Some choices come back as follow-up questions.</li><li>My notebook and essays are always available.</li><li>How I approach the work shapes where I finish.</li></ul></div></div>
+<div class="setup"><label for="approach"><strong>My starting approach:</strong></label><select id="approach" ${state.started?"disabled":""}><option value="open" ${state.approach==="open"?"selected":""}>I have a rough direction. Let’s see where it goes.</option><option value="plan" ${state.approach==="plan"?"selected":""}>I want the outline ready before I start.</option><option value="explore" ${state.approach==="explore"?"selected":""}>I want to explore before I settle on a claim.</option></select></div>
+<div class="actions"><button class="primary" id="start">${state.started?"Continue My Campaign":"Click Here to Begin!"}</button><button data-view="guide">How to Play</button><button data-view="notebook">My Notebook</button></div></section>
+<div class="intro_bottom"><section class="inset"><h3 class="section_title">My Opening Position</h3><blockquote class="quote">“If it matches I’m done”</blockquote><p>That was my test for a finished essay. By the end of the semester, I had a few more questions to ask.</p>${sourceButton("process","Read where I started")}</section><section class="inset"><h3 class="section_title">The Semester Ahead</h3>${chapters.map((c,i)=>`<div class="chapter_row"><span class="num">${i+1}</span><span><strong>${c[0]}</strong><br>${c[1]}</span></div>`).join("")}</section></div>`;
+}
+function semesterMap(ch){
+return `<div class="result_map">${chapters.map((c,i)=>`<div class="district ${i<ch?"done":i===ch?"current":""}">${["START","A2","A3","A4","A5"][i]}<br>${i<ch?"✓":i===ch?"NOW":"—"}</div>`).join("")}</div>`;
+}
+function sidebar(q){
+const s=scores();
+return `<aside class="sidebar"><section class="inset"><h3>My Current Standing</h3>${metrics.map((m,i)=>`<div class="metric"><label><span>${m}</span><strong>${s[i]}</strong></label><div class="meter" role="meter" aria-label="${m}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s[i]}"><div style="width:${s[i]}%"></div></div></div>`).join("")}<p class="small">Feeling sure about a point and fully explaining it aren’t always the same thing.</p></section><section class="inset"><h3>The Semester Route</h3>${chapters.map((c,i)=>`<div class="chapter_row ${i===q.ch?"current":i<q.ch?"done":""}"><span class="num">${i<q.ch?"✓":i+1}</span><span>${c[0]}</span></div>`).join("")}</section><section class="inset"><h3>My Writing Desk</h3><p class="small">What does this example add that the last one didn’t?</p><div class="actions"><button data-source="${q.source}">Open Notes</button><button id="map">View Semester Map</button></div></section></aside>`;
+}
+function commentaryHTML(q,e,modal=false){
+const o=q.options[e.choice];
+let teacher="";
+if(q.id==="q12")teacher=`<h3>Your feedback on A2</h3><blockquote class="quote">“You don't quite get your various observations to cohere into a single, original, illuminating reading.”</blockquote>`;
+if(q.id==="q20")teacher=`<h3>Your feedback on A3</h3><blockquote class="quote">“You compellingly show how the opening scene exemplifies much of what happens in the rest of the movie, but how is it different?”</blockquote>`;
+return `${modal?"":`<h3>My Decision: ${o.tag==="revise"?"Something to Work With":o.tag==="collect"?"More Material":o.tag==="repeat"?"Back to the Same Point":"A Clear Direction"}</h3>`}<p>${esc(o.response)}</p><div class="effects">${o.delta.map((d,i)=>d?`<span class="effect ${d<0?"negative":""}">${metrics[i]} ${d>0?"+":""}${d}</span>`:"").join("")}</div>${teacher}<div class="lookingback"><div class="eyebrow">Looking back</div><p>${esc(q.reflection)}</p>${sourceButton(q.source,"See the evidence in my notes")}</div><div class="actions">${modal?`<button id="closeModal">Back to the Question</button>`:`<button id="back">Let Me Rethink That</button><button class="primary" id="next">${state.history.length>=route().length?"View My Results":"Continue to Next Question"}</button>`}</div>`;
+}
+function campaign(){
+if(!state.started)return intro();
+if(finished())return results();
+const q=current();if(!q)return results();
+const r=route(),index=r.findIndex(x=>x.id===q.id),core=questions.findIndex(x=>x.id===q.id),e=state.feedback?state.history[state.history.length-1]:null;
+return `<div class="statsline"><span><strong>${q.id.startsWith("b")?"Follow-Up Question":`Question ${core+1} of 32`}</strong></span><span>Chapter ${q.ch+1}: ${esc(chapters[q.ch][0])}</span></div><div class="progress" aria-label="Semester progress"><div style="width:${(index+(e?1:0))/r.length*100}%"></div></div>
+<div class="layout"><div><section class="question ${e?"locked":""}"><h3 class="section_title">${esc(q.title)}</h3><p class="prompt">${esc(q.prompt)}</p><fieldset style="border:0;margin:0;padding:0" ${e?"disabled":""}><legend class="small">What’s my move?</legend>${ordered(q).map((o,i)=>{const n=q.options.indexOf(o),checked=e?e.choice===n:selection===n;return `<label class="choice ${checked?"selected":""}"><input type="radio" name="answer" value="${n}" ${checked?"checked":""} ${e?"disabled":""}><span>${esc(o.text)}</span></label>`}).join("")}</fieldset><div class="question_actions">${e?`<button id="reviewFeedback">Read My Response</button><button id="map">View Semester Map</button>`:`<button class="primary" id="commit" ${selection===null?"disabled":""}>Submit My Answer</button><button id="back" ${state.history.length?"":"disabled"}>Previous Question</button><button data-source="${q.source}">Consult My Notes</button>`}</div></section>
+${e?`<section class="feedback_inline" id="feedback" tabindex="-1">${commentaryHTML(q,e)}</section>`:""}<p class="status" id="status" role="status" aria-live="polite"></p></div>${sidebar(q)}</div>
+<div class="bottom_strip"><div class="mini"><strong>My Starting Question</strong><br>Does the draft match the outline?</div>${sign()}<div class="mini"><strong>The Question I’m Learning to Ask</strong><br>Does the outline still fit the argument?</div></div>`;
+}
+function archiveCards(list){
+return list.length?list.map(n=>`<article class="inset archive_entry"><div class="eyebrow">${esc(n.type)}</div><h3>${esc(n.title)}</h3><p class="small">${esc(n.location)}</p><p>${esc(n.text.slice(0,175))}…</p><button data-source="${n.id}">Read This Entry</button></article>`).join(""):`<section class="inset"><p>No matching entry. Try “sailor,” “outline,” or “revision.”</p></section>`;
+}
+function notebookPage(){
+const list=notes.filter(n=>(n.title+" "+n.text+" "+n.meaning).toLowerCase().includes(query.toLowerCase()));
+return `<div class="toolbar"><h3>My Notebook & Essays</h3><input id="search" type="search" placeholder="Find something in my notes…" aria-label="Search notebook" value="${esc(query)}"></div><section class="inset" style="margin-bottom:12px"><p style="margin:0">These pages show what I was trying to figure out before everything became an essay. Some ideas made it into the final drafts. Some stayed unfinished.</p></section><div class="grid" id="noteGrid">${archiveCards(list)}</div>`;
+}
+function recordPage(){
+if(!state.history.length)return `<section class="inset empty"><h3>I have to make the first move.</h3><p>My decision record starts when the campaign does.</p><button class="primary" id="start">Click Here to Begin!</button></section>`;
+return `<div class="toolbar"><h3>My Decision Record</h3><div class="row"><button id="export">Save This Playthrough</button><button id="restart">Start Again</button></div></div>${state.history.map((e,i)=>{const q=getQuestion(e.id),o=q.options[e.choice];return `<article class="inset record"><div class="eyebrow">Decision ${i+1} · ${esc(chapters[q.ch][0])}</div><h3>${esc(q.title)}</h3><p><strong>My move:</strong> ${esc(o.text)}</p><p>${esc(o.response)}</p>${sourceButton(q.source,"Look at my notes")}</article>`}).join("")}`;
+}
+const endings={
+plan:{title:"I followed the plan.",text:"I stayed organized and kept a clear direction. That helped me finish. The question I still need to ask is whether the plan explains enough, especially when something in the evidence doesn’t fit.",next:"Before the next draft, I’ll choose one detail that complicates my thesis. I’ll explain what it does to the argument before deciding whether it belongs.",name:"The Planner"},
+collect:{title:"I noticed a lot.",text:"I kept finding details, examples, and possibilities. That gave me material. My next step is choosing what matters most and making those observations work together instead of letting each one become its own small argument.",next:"I’ll give each paragraph a one-sentence job. If two paragraphs do the same thing, I’ll decide whether to combine them or make the difference clearer.",name:"The Collector"},
+repeat:{title:"I found my point. Then I kept making it.",text:"I had an argument I could return to. The problem was that I sometimes returned without adding much. I need each example to change what the reader understands, even when the main idea stays consistent.",next:"I’ll underline the conclusions I repeat and ask what new explanation comes before each one.",name:"The Repeater"},
+revise:{title:"I let the argument change.",text:"I kept asking what the evidence added, what the feedback exposed, and what the first plan missed. That gave me a more developed reading. Now I need to make sure the depth stays clear instead of turning into another kind of repetition.",next:"I’ll reverse-outline the draft, check what each paragraph contributes, and then cut sentences that only repeat what the paragraph already established.",name:"The Reviser"}
+};
+function ending(){
+const counts={plan:0,collect:0,repeat:0,revise:0};
+state.history.forEach(e=>counts[getQuestion(e.id).options[e.choice].tag]++);
+const priority=["revise","plan","collect","repeat"];
+const key=priority.reduce((best,k)=>counts[k]>counts[best]?k:best,priority[0]);
+return {...endings[key],counts,key};
+}
+function results(){
+const e=ending(),s=scores();
+return `<section class="result_banner"><div class="eyebrow">The Final Returns · ${state.history.length} Decisions</div><h3>${e.title}</h3><p>${e.text}</p><strong>${e.name}</strong></section><div class="grid"><section class="inset"><h3 class="section_title">Where I Finished</h3>${metrics.map((m,i)=>`<div class="metric"><label><span>${m}</span><strong>${s[i]}</strong></label><div class="meter"><div style="width:${s[i]}%;background:${i%2?"#b42a38":"#153d96"}"></div></div></div>`).join("")}<table class="table"><thead><tr><th>Approach</th><th>My Decisions</th></tr></thead><tbody>${Object.entries(e.counts).map(([k,n])=>`<tr><td>${endings[k].name}</td><td>${n}</td></tr>`).join("")}</tbody></table></section><section class="inset"><h3 class="section_title">The Next Campaign</h3><p>${e.next}</p>${sourceButton("cohesion","Go back to my revision notes")}<hr><strong>The semester is complete.</strong>${semesterMap(5)}</section></div><section class="inset" style="margin-top:14px"><h3 class="section_title">Back to the Work I Submitted</h3><p>A2 already had clear writing. A3 gave me a stronger central argument. A4 pushed me to explain differences instead of only pointing out similarities.</p><p>The scrapyard comparison is the clearest example. I went from showing that Lou keeps crossing boundaries to explaining why those actions first limit his opportunities and later help him build a career.</p><div class="actions"><button class="primary" data-view="reflection">Read My Reflection</button><button data-view="record">Review My Decisions</button><button id="restart">Play Again</button></div></section>`;
+}
+function reflectionPage(){
+return `<article class="inset reading"><div class="center eyebrow">Aiden Pearce · CORE 111 · Breckenridge · Assignment 5</div><h1>If It Matches, I’m Done</h1><p>At the beginning of the semester, I had a pretty clear test for a finished essay. Looking back, that test was part of what I needed to change.</p>
+<h3>I wanted to know where I was going.</h3>
+<p>In one of my early freewrites, I described my writing process: outline my argument, draft the essay, and go back through it to make sure everything matched. Then I wrote, “If it matches I’m done.” That sentence is a good place to start because it shows what I expected revision to do. I already had a direction. Going back through the essay was how I made sure I followed it.</p>
+<p>That approach also connects to what I wrote about my relationship with writing. I said, “My writing is best if I know where to go.” Having a direction made me comfortable with the result. Without one, I found it harder to feel confident enough to build on my ideas. I still think having a plan helps me. But my work this semester shows why following a plan can’t be my only test. Sometimes the plan is the part that needs more work.</p>
+<div class="source_buttons">${sourceButton("process","My early process")}${sourceButton("relationship","My relationship with writing")}</div>
+<h3>I could see the contrast. I hadn’t found the harder question.</h3>
+<p>Before A2, I wrote that I wanted “one main argument instead of multiple observations.” I knew I needed to connect the poem’s structure, colors, punctuation, and sailor. In the essay, I connected those details to conformity and imagination. The residents seemed uniform, while the sailor imagined something vivid and strange. That gave my observations a shared subject, but it didn’t fully make them develop one original reading.</p>
+<p>Your feedback helped me see the difference. You praised my attention to the poem and my clear, direct statements. The issue wasn’t that I had misunderstood the basic contrast. It was that I hadn’t found a difficult enough problem within it. I could explain what each detail seemed to mean, but I didn’t always explain why those meanings needed to be considered together.</p>
+<p>The sailor’s sleep is the clearest example. I wrote, “At the same time, the sailor’s imagination only exists while he is asleep.” That observation could complicate my claim about freedom. What kind of escape is it if it only happens in a dream? Does that make the ending more hopeful or more limited? I noticed the problem, but I mostly returned to saying that another way of seeing was possible. The complication appeared in the paragraph without really changing where the argument went.</p>
+<p>My freewrite makes that struggle more visible. At one point I wrote, “my brain is stuck.” Then I kept going and considered whether the sailor might be exhausted and unable to get ordinary rest. I don’t need to treat that possibility as the correct interpretation. What matters is that I was still generating questions. I needed to take one of those questions further instead of assuming the first clear contrast was enough.</p>
+<div class="source_buttons">${sourceButton("a2prep","My A2 preparation")}${sourceButton("stuck","The unfinished freewrite")}${sourceButton("a2","My A2 and your feedback")}</div>
+<h3>A3 gave me something stronger to build around.</h3>
+<p>Film analysis made me pay attention differently. In my October 12 freewrite, I wrote about noticing camera choices I hadn’t really considered before. I couldn’t just explain what happened in a scene. I had to think about how the film presented it. That connected to the process in my early notes: “Detail → Effect → Significance.” Finding the detail was a start. I still needed to show what it did and why it mattered.</p>
+<p>My mini-assignment comparing <em>Nightcrawler</em> and <em>Good Time</em> also gave me a larger question. I asked whether Lou was an exception or whether he exposed the industry’s priorities. That moved me beyond saying he was immoral. The movie also shows people rewarding him. In A3, the connection between Lou’s invasions and KWLA’s fear of intruders gave me a way to explain that relationship.</p>
+<p>I wrote, “What seems to be trespassing with bolt cutters seems to be ambition with a camera.” That comparison connected the opening to his later career. It also supported the irony that Lou becomes the kind of threat KWLA teaches its audience to fear. This was stronger than my A2 argument because the different scenes had a clear reason to belong together.</p>
+<p>But I still repeated myself. Fences, police tape, and private homes all supported the boundary argument, and I kept explaining that Lou crossed those boundaries for profit. Your feedback asked what made the opening different. That question exposed the limit in my approach. Showing that an example fits the thesis isn’t the same as explaining what only that example can add.</p>
+<div class="source_buttons">${sourceButton("film","My film notes")}${sourceButton("a3","My A3 and your feedback")}</div>
+<h3>A4 changed what the comparison explained.</h3>
+<p>The scrapyard became the most useful part of my revision. In A4, I wrote, “The owner buys Lou’s stolen material but still sees his criminality as a reason not to hire him.” Those are two different decisions. The owner is willing to pay for what Lou takes, but he still treats Lou’s theft as a reason to refuse him a job. I didn’t need to make the owner completely ethical for that limit to matter.</p>
+<p>KWLA gives Lou a different kind of opportunity. It keeps buying the results of his disregard for privacy and ownership. He has somewhere to return, a reason to get more footage, and eventually the power to direct other people. The comparison became more specific than saying the opening shows who he already is. It helped explain how the same behavior can produce rejection in one situation and professional success in another.</p>
+<p>I also tried to make the later examples do different work. The flashlight comparison connects Lou being exposed with his later control over other people’s exposure. Nina’s dinner scene shows him using professional dependence to apply personal pressure. Rick’s death shows Lou using his authority as an employer to help create the situation he records. These scenes still connect to my main argument, but they don’t have to mean exactly the same thing.</p>
+<p>The ending also changes when I return to the scrapyard. Lou begins by asking someone else for a job and being refused. He ends by telling his own employees what their work will involve. That is a change in authority, not just a change from failure to success. It gives me something more specific to explain about what his career makes possible.</p>
+<div class="source_buttons">${sourceButton("a4","My A4 revision")}</div>
+<h3>I can feel good about an essay and still revise it.</h3>
+<p>My November 4 freewrite matters because I already thought A3 was my strongest assignment before receiving feedback. I also wrote about being more concise, reducing repetition, and developing a thesis beyond the obvious. Those things existed together. I didn’t have to decide the essay was bad before I could see reasons to change it.</p>
+<p>That also keeps me from turning this reflection into a story where I suddenly solved writing. A4 shows a more developed explanation, but I still need to work on making every paragraph contribute something distinct. Adding words doesn’t automatically mean adding depth. Sometimes I need another sentence of reasoning. Sometimes I need to stop explaining a point the reader already understands.</p>
+<p>A reverse outline gives me a practical way to keep working on that. I can ask what each paragraph actually does and whether the next one does something different. I also want to spend more time with the moments that don’t fit my first interpretation. The sleeping sailor showed me what happens when I notice a complication but don’t really pursue it. The scrapyard comparison showed me what can happen when I do.</p>
+<p>So I’m back at “If it matches I’m done,” but I have a different answer now. I still want a clear plan. I also need to check whether the evidence supports that plan, whether I have answered the difficult questions I introduce, and whether each example changes what the reader understands. Matching the outline can tell me I followed my direction. It can’t tell me whether I went far enough.</p>
+<div class="source_buttons">${sourceButton("nov4","My November 4 freewrite")}${sourceButton("cohesion","My revision notes")}</div>
+<hr><div class="actions"><button id="print">Print My Reflection</button><button class="primary" data-view="campaign">Return to Campaign</button></div></article>`;
+}
+function guidePage(){
+return `<section class="inset"><h3 class="section_title">How I’m Playing This Semester</h3><p>I’m working through the questions that show up in my notes, essays, and feedback. Each choice takes the writing in a different direction.</p>
+<details open><summary>Make the decision. Then look back.</summary><p>I get a writing problem and three possible moves. After I submit an answer, I see what the choice does and how it connects to my coursework. The “Looking back” section explains what I learned from the actual writing.</p></details>
+<details open><summary>What do the four bars mean?</summary><p><strong>Clarity:</strong> Can the reader follow what I mean?<br><strong>Depth:</strong> Am I taking the explanation far enough?<br><strong>Connection:</strong> Do the parts build one argument?<br><strong>Confidence:</strong> How settled am I in this direction?</p><p>My confidence can go up even when I’m repeating myself. A harder question can make me less sure while giving me a better argument to work toward.</p></details>
+<details><summary>Some choices come back.</summary><p>If I put aside a difficult detail or revise around a question instead of answering it, I might get a follow-up. There are 32 main decisions and up to three extra questions.</p></details>
+<details><summary>I can change my mind.</summary><p>“Let Me Rethink That” takes me back to the decision I just made. “Previous Question” lets me replace the previous answer. My decision record keeps track of the path I’m currently following.</p></details>
+<details><summary>My notebook stays available.</summary><p>The archive includes my early writing-process freewrite, the page where my brain got stuck, A2 preparation, film notes, essay passages, and the reflection where I called A3 my strongest assignment so far.</p></details>
+<details><summary>Save, replay, or print.</summary><p>My place saves in this browser when storage is available. I can save the decision record as a text file or print the full reflection. Starting again lets me try a different path.</p><p>I can use 1–3 to choose an answer and Enter to submit or continue. Escape closes an open note.</p></details>
+<div class="actions"><button class="primary" id="start">${state.started?"Continue My Campaign":"Click Here to Begin!"}</button><button data-view="notebook">Open My Notebook</button></div></section>`;
+}
+function render(){
+renderNav();
+const titles={campaign:finished()?"The Final Returns":"The Revision Trail: 2026",notebook:"My Notebook & Essays",record:"My Decision Record",reflection:"If It Matches, I’m Done",guide:"How to Play"};
+$("#screenTitle").textContent=titles[view];
+$("#screenSub").textContent=view==="campaign"&&state.started&&!finished()?`Chapter ${current().ch+1} · ${chapters[current().ch][0]}`:"CORE 111 · Breckenridge · Fall Semester";
+$("#app").innerHTML=view==="campaign"?campaign():view==="notebook"?notebookPage():view==="record"?recordPage():view==="reflection"?reflectionPage():guidePage();
+}
+function commit(){
+if(selection===null||state.feedback)return;
+const q=current();if(!q)return;
+state.history.push({id:q.id,choice:selection});state.feedback=true;selection=null;
+const saved=save();render();
+if($("#status"))$("#status").textContent=saved?"My place is saved.":"I can keep playing here and save my decision record when I’m ready.";
+$("#feedback")?.focus({preventScroll:true});
+$("#feedback")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+function next(){state.feedback=false;selection=null;save();render();window.scrollTo(0,0)}
+function back(){
+if(!state.history.length)return;
+state.history.pop();state.feedback=false;selection=null;save();render();window.scrollTo(0,0);
+}
+function requestRestart(){
+showModal("Start Another Campaign?",`<h3>Back to the first decision?</h3><p>I can start again, or save this decision record first.</p><div class="actions"><button class="primary" id="confirmRestart">Start Again</button><button id="export">Save This Playthrough</button></div>`);
+}
+function exportRecord(){
+const lines=["THE REVISION TRAIL — AIDEN 2026","MY DECISION RECORD",""];
+state.history.forEach((e,i)=>{
+const q=getQuestion(e.id),o=q.options[e.choice];
+lines.push(`${i+1}. ${q.title}`,`MY MOVE: ${o.text}`,o.response,`LOOKING BACK: ${q.reflection}`,"");
+});
+if(finished()){const e=ending();lines.push("HOW I FINISHED",e.title,e.text,"WHAT I’M WORKING ON NEXT",e.next)}
+const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="My_Revision_Trail.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function openMap(){
+const ch=finished()?5:current()?.ch??0;
+showModal("My Semester Map",`<h3 class="center">The Road Through CORE 111</h3>${semesterMap(ch)}<p class="small center">Blue: chapters I’ve passed through. Red: where I am now.</p><table class="table"><thead><tr><th>Chapter</th><th>What I’m Working Through</th></tr></thead><tbody>${chapters.map((c,i)=>`<tr><td>${i+1}. ${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join("")}</tbody></table>`);
+}
+document.addEventListener("change",e=>{
+if(e.target.name==="answer"){selection=Number(e.target.value);render();$(`input[name="answer"][value="${selection}"]`)?.focus({preventScroll:true})}
+if(e.target.id==="approach"){state.approach=e.target.value;save()}
+});
+document.addEventListener("input",e=>{
+if(e.target.id==="search"){
+query=e.target.value;
+$("#noteGrid").innerHTML=archiveCards(notes.filter(n=>(n.title+" "+n.text+" "+n.meaning).toLowerCase().includes(query.toLowerCase())));
+}
+});
+document.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b||b.disabled)return;
+if(b.dataset.view){navigate(b.dataset.view);return}
+if(b.dataset.source){openSource(b.dataset.source);return}
+switch(b.id){
+case"start":state.started=true;save();navigate("campaign");break;
+case"commit":commit();break;
+case"next":next();break;
+case"back":back();break;
+case"map":openMap();break;
+case"reviewFeedback":{const q=current();showModal("My Response",commentaryHTML(q,state.history[state.history.length-1],true));break}
+case"restart":requestRestart();break;
+case"confirmRestart":state={started:true,history:[],feedback:false,approach:state.approach};selection=null;save();$("#modal").close();navigate("campaign");break;
+case"export":exportRecord();break;
+case"print":window.print();break;
+case"closeModal":$("#modal").close();break;
+}
+});
+document.addEventListener("keydown",e=>{
+if($("#modal").open||/TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.type==="search"||view!=="campaign"||!state.started||finished())return;
+if(document.activeElement.tagName==="BUTTON"&&(e.key==="Enter"||e.key===" "))return;
+if(!state.feedback&&["1","2","3"].includes(e.key)){
+e.preventDefault();const q=current(),o=ordered(q)[Number(e.key)-1];selection=q.options.indexOf(o);render();
+$(`input[name="answer"][value="${selection}"]`)?.focus({preventScroll:true});
+}
+if(e.key==="Enter"){e.preventDefault();state.feedback?next():commit()}
+});
+load();render();
+</script>
+</body>
+</html>
